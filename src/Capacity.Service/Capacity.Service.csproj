@@ -10,4 +10,12 @@
     <Content Include="..\..\assignment-config.json" Link="assignment-config.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore" Version="2.85.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\..\protos\capacity.proto" GrpcServices="Server" Link="Protos\capacity.proto" />
+  </ItemGroup>
+
 </Project>

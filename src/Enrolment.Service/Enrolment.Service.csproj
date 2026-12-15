@@ -9,5 +9,18 @@
  <ItemGroup>
     <Content Include="..\..\assignment-config.json" Link="assignment-config.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+ <ItemGroup>
+   <PackageReference Include="Google.Protobuf" Version="3.37.0" />
+   <PackageReference Include="Grpc.Net.Client" Version="2.85.0" />
+   <PackageReference Include="Grpc.Tools" Version="2.86.0">
+     <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+     <PrivateAssets>all</PrivateAssets>
+   </PackageReference>
+ </ItemGroup>
+
+   <ItemGroup>
+    <Protobuf Include="..\..\protos\capacity.proto" GrpcServices="Client" Link="Protos\capacity.proto" />
+  </ItemGroup>
   
 </Project>
