@@ -1,0 +1,17 @@
+{
+  "assignmentNumber": 4334,
+  "project": "Training",
+  "serviceA": "Enrolment",
+  "serviceB": "Seat capacity",
+  "initialCapacity": 4354,
+  "resources": [
+    { "id": "4334-R1", "capacity": 4354 },
+    { "id": "4334-R2", "capacity": 4359 },
+    { "id": "4334-R3", "capacity": 4364 }
+  ],
+  "businessRule": {
+    "maxSeatsPerEnrolment": 5,
+    "oneActiveEnrolmentPerTeamPerCourse": true
+  },
+  "namespace": "scm-4334"
+}
