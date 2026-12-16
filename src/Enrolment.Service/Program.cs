@@ -8,7 +8,22 @@ builder.Services.AddSingleton<EnrolmentService>();
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new()
+    {
+        Title = "Enrolment API",
+        Version = "v1",
+        Description = "Training enrolments for assignment 4334. Seats are reserved in the capacity service over gRPC."
+    });
+    var xml = Path.Combine(AppContext.BaseDirectory, "Enrolment.Service.xml");
+    if (File.Exists(xml)) c.IncludeXmlComments(xml);
+});
+
 var app = builder.Build();
+
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.Use(async (context, next) =>
 {

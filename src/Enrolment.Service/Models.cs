@@ -4,9 +4,7 @@ public enum EnrolmentStatus { Active, Cancelled }
 
 public record EnrolmentRecord(Guid Id, string TeamId, string CourseId, int Seats, EnrolmentStatus Status);
 
-public record CreateEnrolmentRequest(string? TeamId, string? CourseId, int Seats);
 
-public record UpdateEnrolmentRequest(int Seats);
 
 public record EnrolmentResult(EnrolmentRecord Enrolment, int Remaining);
 
