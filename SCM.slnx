@@ -4,6 +4,7 @@
     <Project Path="src/Enrolment.Service/Enrolment.Service.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Capacity.Tests/Capacity.Tests.csproj" />
     <Project Path="tests/Enrolment.Tests/Enrolment.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">

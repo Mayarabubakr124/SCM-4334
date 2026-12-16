@@ -82,7 +82,7 @@ app.MapControllers();
 
 app.UseServiceModel(s =>
 {
-    s.AddService<AvailabilityService>();
+    s.AddService<AvailabilityService>(o => o.BaseAddresses.Add(new Uri("http://localhost/")));
     s.AddServiceEndpoint<AvailabilityService, IAvailabilityService>(new BasicHttpBinding(), "/soap/availability");
 });
 app.Services.GetRequiredService<ServiceMetadataBehavior>().HttpGetEnabled = true;
