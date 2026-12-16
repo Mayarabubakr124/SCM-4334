@@ -10,7 +10,9 @@ public class EnrolmentsController : ControllerBase
 {
     private readonly EnrolmentService _service;
 
-    public EnrolmentsController(EnrolmentService service) => _service = service;
+    private readonly EnrolmentEvents _events;
+
+    public EnrolmentsController(EnrolmentService service, EnrolmentEvents events) => (_service, _events) = (service, events);
 
     /// <summary>Create an enrolment and reserve its seats.</summary>
     /// <remarks>A team may hold only one active enrolment per course, with at most 5 seats.</remarks>
@@ -23,6 +25,7 @@ public class EnrolmentsController : ControllerBase
     public async Task<IActionResult> Create(CreateEnrolmentRequest request)
     {
         var result = await _service.CreateAsync(request);
+        await _events.PublishAsync("enrolment.created", result);
         return CreatedAtAction(nameof(Get), new { id = result.Enrolment.Id }, result.Enrolment);
     }
 
@@ -44,6 +47,7 @@ public class EnrolmentsController : ControllerBase
     public async Task<IActionResult> Update(Guid id, UpdateEnrolmentRequest request)
     {
         var result = await _service.UpdateAsync(id, request);
+        await _events.PublishAsync("enrolment.updated", result);
         return Ok(result.Enrolment);
     }
 
@@ -56,7 +60,8 @@ public class EnrolmentsController : ControllerBase
     [ProducesResponseType<ErrorResponse>(StatusCodes.Status503ServiceUnavailable)]
     public async Task<IActionResult> Cancel(Guid id)
     {
-        await _service.CancelAsync(id);
+        var result = await _service.CancelAsync(id);
+        await _events.PublishAsync("enrolment.cancelled", result);
         return NoContent();
     }
 }

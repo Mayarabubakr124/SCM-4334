@@ -15,6 +15,7 @@ if (string.IsNullOrWhiteSpace(signingKey) || signingKey.Length < 32)
 builder.Services.AddSingleton(AssignmentConfig.Load());
 builder.Services.AddSingleton<ICapacityGateway, GrpcCapacityGateway>();
 builder.Services.AddSingleton<EnrolmentService>();
+builder.Services.AddSingleton<EnrolmentEvents>();
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
@@ -76,6 +77,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapEnrolmentSocket();
 app.MapControllers();
 
 app.UseServiceModel(s =>
