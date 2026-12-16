@@ -1,0 +1,7 @@
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/capacity-7d759bdbc5-pwbvm    1/1     Running   0          9m1s
+pod/enrolment-5b967895b5-lvpsl   1/1     Running   0          9m1s
+
+NAME                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/capacity-svc    ClusterIP   10.96.203.107   <none>        8081/TCP   9m1s
+service/enrolment-svc   ClusterIP   10.96.189.241   <none>        8080/TCP   9m1s

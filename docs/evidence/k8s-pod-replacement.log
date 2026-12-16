@@ -1,0 +1,22 @@
+pod "enrolment-5b967895b5-lvpsl" deleted from scm-4334 namespace
+NAME                         READY   STATUS    RESTARTS   AGE
+capacity-7d759bdbc5-pwbvm    1/1     Running   0          19m
+enrolment-5b967895b5-88br2   0/1     Running   0          3s
+NAME                         READY   STATUS    RESTARTS   AGE
+capacity-7d759bdbc5-pwbvm    1/1     Running   0          19m
+enrolment-5b967895b5-88br2   1/1     Running   0          24s
+== after pod replacement ==
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 19:50:41 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"status":"ok"}
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 19:50:42 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"error":"Enrolment not found"}

@@ -1,0 +1,21 @@
+== create enrolment through port 8080 ==
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 18:30:43 GMT
+Server: Kestrel
+Location: http://localhost:8080/api/enrolments/39cb9721-9418-478d-96ac-0d24599108fc
+Transfer-Encoding: chunked
+
+{"id":"39cb9721-9418-478d-96ac-0d24599108fc","teamId":"team1","courseId":"4334-R1","seats":3,"status":"Active"}
+== SOAP availability (should show 4351 available) ==
+curl: option -d: error encountered when reading a file
+curl: try 'curl --help' or 'curl --manual' for more information
+
+== SOAP availability (should show 4351 available) ==
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><s:Fault><faultcode xmlns:a="http://schemas.microsoft.com/ws/2005/05/addressing/none">a:ActionNotSupported</faultcode><faultstring>The message with Action 'http://scm4334/training/IAvailabilityService/GetAvailability' cannot be processed at the receiver, due to a ContractFilter mismatch at the EndpointDispatcher. This may be because of either a contract mismatch (mismatched Actions between sender and receiver) or a binding/security mismatch between the sender and the receiver.  Check that sender and receiver have the same contract and the same binding (including security requirements, e.g. Message, Transport, None).</faultstring></s:Fault></s:Body></s:Envelope>
+
+== SOAP availability (should show 4351 available) ==
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>courseId is required</faultstring><detail><AvailabilityFault xmlns="http://scm-4334/availability" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Message>courseId is required</Message></AvailabilityFault></detail></s:Fault></s:Body></s:Envelope>
+
+== SOAP availability (should show 4351 available) ==
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="http://scm-4334/availability"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Available>4351</Available><CourseId>4334-R1</CourseId><Total>4354</Total></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>

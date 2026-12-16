@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Content-Length: 355
+Connection: keep-alive
+Content-Type: text/xml; charset=utf-8
+Date: Wed, 16 Dec 2026 14:51:29 GMT
+Server: Kestrel
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="http://scm-4334/availability"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Available>4354</Available><CourseId>4334-R1</CourseId><Total>4354</Total></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>
+HTTP/1.1 500 Internal Server Error
+Content-Length: 402
+Connection: keep-alive
+Content-Type: text/xml; charset=utf-8
+Date: Wed, 16 Dec 2026 14:51:30 GMT
+Server: Kestrel
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring xml:lang="en-US">Unknown resource: 4334-R9</faultstring><detail><AvailabilityFault xmlns="http://scm-4334/availability" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Message>Unknown resource: 4334-R9</Message></AvailabilityFault></detail></s:Fault></s:Body></s:Envelope>

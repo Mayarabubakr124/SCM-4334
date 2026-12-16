@@ -1,0 +1,9 @@
+deployment.apps/enrolment image updated
+Waiting for deployment "enrolment" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "enrolment" rollout to finish: 1 old replicas are pending termination...
+deployment "enrolment" successfully rolled out
+NAME                         READY   STATUS      RESTARTS   AGE
+capacity-7d759bdbc5-pwbvm    1/1     Running     0          27m
+enrolment-5b967895b5-88br2   0/1     Completed   0          8m19s
+enrolment-754dcbd9d8-nnpnt   1/1     Running     0          16s
+scm-4334-enrolment:1.0.1

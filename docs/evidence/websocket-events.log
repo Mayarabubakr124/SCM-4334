@@ -1,0 +1,4 @@
+{"type":"subscribed","courseId":"4334-R1"}
+{"type":"enrolment.created","enrolmentId":"745f909d-ec70-45a0-bbca-56925916944e","teamId":"teamws","courseId":"4334-R1","seats":2,"status":"Active","remaining":4352,"timestamp":"2026-12-16T15:01:22.1499038Z"}
+{"type":"enrolment.updated","enrolmentId":"745f909d-ec70-45a0-bbca-56925916944e","teamId":"teamws","courseId":"4334-R1","seats":4,"status":"Active","remaining":4350,"timestamp":"2026-12-16T15:01:22.7741549Z"}
+{"type":"enrolment.cancelled","enrolmentId":"745f909d-ec70-45a0-bbca-56925916944e","teamId":"teamws","courseId":"4334-R1","seats":4,"status":"Cancelled","remaining":4354,"timestamp":"2026-12-16T15:01:23.324506Z"}

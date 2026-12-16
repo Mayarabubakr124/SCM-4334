@@ -1,0 +1,2 @@
+== SOAP fault for unknown course 4334-R9 ==
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><s:Fault><faultcode>s:Client</faultcode><faultstring>Unknown resource: 4334-R9</faultstring><detail><AvailabilityFault xmlns="http://scm-4334/availability" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Message>Unknown resource: 4334-R9</Message></AvailabilityFault></detail></s:Fault></s:Body></s:Envelope>

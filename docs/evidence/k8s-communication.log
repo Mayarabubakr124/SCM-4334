@@ -1,0 +1,11 @@
+== create via Kubernetes ==
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 19:38:46 GMT
+Server: Kestrel
+Location: http://localhost:8080/api/enrolments/dc843fda-7f39-456d-87a4-ae9502ab74a0
+Transfer-Encoding: chunked
+
+{"id":"dc843fda-7f39-456d-87a4-ae9502ab74a0","teamId":"team1","courseId":"4334-R1","seats":3,"status":"Active"}
+== SOAP availability, expect 4351 ==
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAvailabilityResponse xmlns="http://scm-4334/availability"><GetAvailabilityResult xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Available>4351</Available><CourseId>4334-R1</CourseId><Total>4354</Total></GetAvailabilityResult></GetAvailabilityResponse></s:Body></s:Envelope>

@@ -484,3 +484,5 @@ $RECYCLE.BIN/
 .env
 *.key
 secrets*
+
+!docs/evidence/*.log
