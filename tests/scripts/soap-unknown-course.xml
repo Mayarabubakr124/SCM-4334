@@ -1,0 +1,4 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:t="http://scm-4334/availability">
+  <soapenv:Body><t:GetAvailability><t:courseId>4334-R9</t:courseId></t:GetAvailability></soapenv:Body>
+</soapenv:Envelope>
