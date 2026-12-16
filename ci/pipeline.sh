@@ -7,7 +7,7 @@ TAG=$(git rev-parse --short HEAD)
 K="kubectl --context kind-$NS -n $NS"
 
 echo "== 1. Test"
-dotnet test tests/Enrolment.Tests -c Release
+dotnet test -c Release
 
 echo "== 2. Build images ($TAG)"
 for svc in enrolment capacity; do
