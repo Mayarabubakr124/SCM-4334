@@ -1,3 +1,6 @@
+using CoreWCF;
+using CoreWCF.Configuration;
+using CoreWCF.Description;
 using System.Text;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -50,6 +53,10 @@ builder.Services.AddSwaggerGen(c =>
     if (File.Exists(xml)) c.IncludeXmlComments(xml);
 });
 
+builder.Services.AddServiceModelServices();
+builder.Services.AddServiceModelMetadata();
+builder.Services.AddTransient<AvailabilityService>();
+
 var app = builder.Build();
 
 app.UseSwagger();
@@ -70,6 +77,13 @@ app.UseAuthorization();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapControllers();
+
+app.UseServiceModel(s =>
+{
+    s.AddService<AvailabilityService>();
+    s.AddServiceEndpoint<AvailabilityService, IAvailabilityService>(new BasicHttpBinding(), "/soap/availability");
+});
+app.Services.GetRequiredService<ServiceMetadataBehavior>().HttpGetEnabled = true;
 
 app.Run();
 
