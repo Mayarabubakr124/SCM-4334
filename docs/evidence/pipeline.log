@@ -1,61 +1,68 @@
 == 1. Test
   Determining projects to restore...
-C:\Users\MAYAR\dev\SCM-4334\src\Enrolment.Service\Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj]
-C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
-C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\MAYAR\dev\SCM-4334\tools\TokenGen\TokenGen.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
+C:\Users\MAYAR\dev\SCM-4334\src\Enrolment.Service\Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
+C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6 [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
+C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
   All projects are up-to-date for restore.
 C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
 C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
 C:\Users\MAYAR\dev\SCM-4334\src\Enrolment.Service\Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
   Enrolment.Service -> C:\Users\MAYAR\dev\SCM-4334\src\Enrolment.Service\bin\Release\net10.0\Enrolment.Service.dll
+  Capacity.Service -> C:\Users\MAYAR\dev\SCM-4334\src\Capacity.Service\bin\Release\net10.0\Capacity.Service.dll
   Enrolment.Tests -> C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\bin\Release\net10.0\Enrolment.Tests.dll
 Test run for C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\bin\Release\net10.0\Enrolment.Tests.dll (.NETCoreApp,Version=v10.0)
+  Capacity.Tests -> C:\Users\MAYAR\dev\SCM-4334\tests\Capacity.Tests\bin\Release\net10.0\Capacity.Tests.dll
+Test run for C:\Users\MAYAR\dev\SCM-4334\tests\Capacity.Tests\bin\Release\net10.0\Capacity.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
 A total of 1 test files matched the specified pattern.
 
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 226 ms - Capacity.Tests.dll (net10.0)
+
 Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 1 s - Enrolment.Tests.dll (net10.0)
-== 2. Build images (c29de21)
+== 2. Build images (9ee582f)
 #0 building with "desktop-linux" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
 #1 transferring dockerfile: 373B 0.0s done
 #1 DONE 0.1s
 
-#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
 #2 DONE 1.2s
 
-#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
 #3 DONE 1.2s
 
 #4 [internal] load .dockerignore
-#4 transferring context: 73B 0.0s done
+#4 transferring context: 73B done
 #4 DONE 0.0s
 
 #5 [internal] load build context
-#5 transferring context: 27.65kB 0.0s done
+#5 transferring context: 18.81kB 0.0s done
 #5 DONE 0.1s
 
-#6 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
-#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da 0.1s done
+#6 [stage-1 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.1s done
 #6 DONE 0.1s
 
-#7 [stage-1 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
-#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.1s done
+#7 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da
+#7 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae10c1e25bad09a33afd15ae38a96fb8c7b7183b3a158a35d58e4dd46da 0.1s done
 #7 DONE 0.1s
 
 #8 [build 2/4] WORKDIR /src
 #8 CACHED
 
 #9 [build 3/4] COPY . .
-#9 DONE 0.3s
+#9 DONE 0.2s
 
 #10 [build 4/4] RUN dotnet publish src/Enrolment.Service -c Release -o /app
-#10 6.196   Determining projects to restore...
-#10 161.6 /src/src/Enrolment.Service/Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
-#10 161.9   Restored /src/src/Enrolment.Service/Enrolment.Service.csproj (in 2.57 min).
-#10 163.1 /src/src/Enrolment.Service/Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
-#10 173.1   Enrolment.Service -> /src/src/Enrolment.Service/bin/Release/net10.0/Enrolment.Service.dll
-#10 173.2   Enrolment.Service -> /app/
-#10 DONE 173.6s
+#10 2.693   Determining projects to restore...
+#10 102.8 /src/src/Enrolment.Service/Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+#10 102.9   Restored /src/src/Enrolment.Service/Enrolment.Service.csproj (in 1.66 min).
+#10 103.4 /src/src/Enrolment.Service/Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+#10 110.5   Enrolment.Service -> /src/src/Enrolment.Service/bin/Release/net10.0/Enrolment.Service.dll
+#10 110.7   Enrolment.Service -> /app/
+#10 DONE 111.0s
 
 #11 [stage-1 2/4] WORKDIR /app
 #11 CACHED
@@ -68,15 +75,14 @@ Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration:
 
 #14 exporting to image
 #14 exporting layers 0.0s done
-#14 exporting manifest sha256:7a742f4d0529044a9dab1d95d048c5c0e0b080808d09cf2cd7730c158f1ef44c done
+#14 exporting manifest sha256:7a742f4d0529044a9dab1d95d048c5c0e0b080808d09cf2cd7730c158f1ef44c 0.0s done
 #14 exporting config sha256:a5bf301dd09bb7f51fb8d6ecfc25f7a17d7055aab7271e914c350a5a06601ca2 done
-#14 exporting attestation manifest sha256:1b488f29a4b1089b4e4dfdd7532eb2167af4a8337cb9fca9cca1157b2166a95d
-#14 exporting attestation manifest sha256:1b488f29a4b1089b4e4dfdd7532eb2167af4a8337cb9fca9cca1157b2166a95d 0.0s done
-#14 exporting manifest list sha256:e7b268f6d87413977c904276b625354f03937b0cbb9ecc42872a0c3ac24e2be0 0.0s done
-#14 naming to docker.io/library/scm-4334-enrolment:c29de21 done
-#14 unpacking to docker.io/library/scm-4334-enrolment:c29de21 0.0s done
-#14 DONE 0.2s
-Image: "scm-4334-enrolment:c29de21" with ID "sha256:e7b268f6d87413977c904276b625354f03937b0cbb9ecc42872a0c3ac24e2be0" not yet present on node "scm-4334-control-plane", loading...
+#14 exporting attestation manifest sha256:e057f91da5a9f2040e49a4444f4857b3d9a5f69e3a7c8c082039988f0c4fc87b 0.1s done
+#14 exporting manifest list sha256:01cd6e030838f2765be478c756ef6b1ee0f233f483022969817fba8a5abf0b72 0.0s done
+#14 naming to docker.io/library/scm-4334-enrolment:9ee582f 0.0s done
+#14 unpacking to docker.io/library/scm-4334-enrolment:9ee582f 0.0s done
+#14 DONE 0.4s
+Image: "scm-4334-enrolment:9ee582f" with ID "sha256:01cd6e030838f2765be478c756ef6b1ee0f233f483022969817fba8a5abf0b72" not yet present on node "scm-4334-control-plane", loading...
 #0 building with "desktop-linux" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
@@ -84,20 +90,17 @@ Image: "scm-4334-enrolment:c29de21" with ID "sha256:e7b268f6d87413977c904276b625
 #1 DONE 0.0s
 
 #2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
-#2 ...
+#2 DONE 0.8s
 
 #3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
-#3 DONE 1.0s
-
-#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
-#2 DONE 1.0s
+#3 DONE 0.9s
 
 #4 [internal] load .dockerignore
 #4 transferring context: 73B done
 #4 DONE 0.0s
 
 #5 [internal] load build context
-#5 transferring context: 9.11kB 0.0s done
+#5 transferring context: 9.97kB 0.0s done
 #5 DONE 0.0s
 
 #6 [stage-1 1/4] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
@@ -115,16 +118,16 @@ Image: "scm-4334-enrolment:c29de21" with ID "sha256:e7b268f6d87413977c904276b625
 #9 DONE 0.1s
 
 #10 [build 4/4] RUN dotnet publish src/Capacity.Service -c Release -o /app
-#10 3.062   Determining projects to restore...
-#10 84.76   Restored /src/src/Capacity.Service/Capacity.Service.csproj (in 1.35 min).
-#10 95.04   Capacity.Service -> /src/src/Capacity.Service/bin/Release/net10.0/Capacity.Service.dll
-#10 95.14   Capacity.Service -> /app/
-#10 DONE 95.4s
+#10 1.519   Determining projects to restore...
+#10 104.8   Restored /src/src/Capacity.Service/Capacity.Service.csproj (in 1.71 min).
+#10 111.2   Capacity.Service -> /src/src/Capacity.Service/bin/Release/net10.0/Capacity.Service.dll
+#10 111.3   Capacity.Service -> /app/
+#10 DONE 111.6s
 
-#11 [stage-1 3/4] COPY --from=build /app .
+#11 [stage-1 2/4] WORKDIR /app
 #11 CACHED
 
-#12 [stage-1 2/4] WORKDIR /app
+#12 [stage-1 3/4] COPY --from=build /app .
 #12 CACHED
 
 #13 [stage-1 4/4] COPY assignment-config.json .
@@ -132,18 +135,17 @@ Image: "scm-4334-enrolment:c29de21" with ID "sha256:e7b268f6d87413977c904276b625
 
 #14 exporting to image
 #14 exporting layers 0.0s done
-#14 exporting manifest sha256:82fc49c01d8f3b0483bc35e7c4ea657c51efc6312a58611f37207d900bc28ee0 done
+#14 exporting manifest sha256:82fc49c01d8f3b0483bc35e7c4ea657c51efc6312a58611f37207d900bc28ee0 0.1s done
 #14 exporting config sha256:ba71d53237dc75e3623d3981a0257893c1768451424751bae6eeb38619cc0b8a 0.0s done
-#14 exporting attestation manifest sha256:dc15d023b67cc966dc1af39a943fce7a3039e7b175117e46b4bc335b3169cc38
-#14 exporting attestation manifest sha256:dc15d023b67cc966dc1af39a943fce7a3039e7b175117e46b4bc335b3169cc38 0.1s done
-#14 exporting manifest list sha256:4cf05c39b25f818f06806302b0715c080e0f39fa02137fbfd07871852d760cb5 0.0s done
-#14 naming to docker.io/library/scm-4334-capacity:c29de21
-#14 naming to docker.io/library/scm-4334-capacity:c29de21 done
-#14 unpacking to docker.io/library/scm-4334-capacity:c29de21 0.0s done
-#14 DONE 0.4s
-Image: "scm-4334-capacity:c29de21" with ID "sha256:4cf05c39b25f818f06806302b0715c080e0f39fa02137fbfd07871852d760cb5" not yet present on node "scm-4334-control-plane", loading...
+#14 exporting attestation manifest sha256:7c0851a5776a4bb39703f120c17f12d4c95801f1644716136bf138eb30845119
+#14 exporting attestation manifest sha256:7c0851a5776a4bb39703f120c17f12d4c95801f1644716136bf138eb30845119 0.0s done
+#14 exporting manifest list sha256:dec750d88119e4d56c20571e8fdefeecf4474d030390304c4e6e4d8b2a85d5bf 0.0s done
+#14 naming to docker.io/library/scm-4334-capacity:9ee582f done
+#14 unpacking to docker.io/library/scm-4334-capacity:9ee582f 0.0s done
+#14 DONE 0.5s
+Image: "scm-4334-capacity:9ee582f" with ID "sha256:dec750d88119e4d56c20571e8fdefeecf4474d030390304c4e6e4d8b2a85d5bf" not yet present on node "scm-4334-control-plane", loading...
 == 3. Deploy
-deployment.apps/capacity unchanged
+deployment.apps/capacity configured
 service/capacity-svc unchanged
 deployment.apps/enrolment configured
 service/enrolment-svc unchanged
@@ -159,8 +161,7 @@ deployment "capacity" successfully rolled out
 == 4. Smoke test
 {"status":"ok"}
 NAME                         READY   STATUS        RESTARTS   AGE
-capacity-577fd8c88-lsxcb     1/1     Running       0          4s
-capacity-7d759bdbc5-pwbvm    0/1     Completed     0          40m
-enrolment-5b967895b5-669w8   1/1     Terminating   0          19s
-enrolment-5c7c787546-55lmc   1/1     Running       0          18s
+capacity-6c86bfdb8b-j8j6k    1/1     Running       0          13s
+enrolment-5b967895b5-cghq8   1/1     Terminating   0          26s
+enrolment-6b5dd878d8-ch94n   1/1     Running       0          25s
 PIPELINE PASSED
