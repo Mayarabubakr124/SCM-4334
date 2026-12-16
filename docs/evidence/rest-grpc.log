@@ -1,0 +1,95 @@
+
+### reset
+HTTP/1.1 204 No Content
+Date: Wed, 16 Dec 2026 20:25:43 GMT
+Server: Kestrel
+
+
+created b7dfbe3a-b2a9-4ede-9856-6ffa449f5769
+
+### read
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 20:25:44 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"id":"b7dfbe3a-b2a9-4ede-9856-6ffa449f5769","teamId":"team1","courseId":"4334-R1","seats":3,"status":"Active"}
+
+### duplicate team (409)
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 20:25:44 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"error":"Team already has an active enrolment for this course"}
+
+### 6 seats (400)
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 20:25:45 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"error":"Seats must be between 1 and 5"}
+
+### update (200)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 20:25:45 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"id":"b7dfbe3a-b2a9-4ede-9856-6ffa449f5769","teamId":"team1","courseId":"4334-R1","seats":5,"status":"Active"}
+
+### cancel (204)
+HTTP/1.1 204 No Content
+Date: Wed, 16 Dec 2026 20:25:45 GMT
+Server: Kestrel
+
+
+
+### cancel again (409)
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 20:25:45 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"error":"Enrolment is already cancelled"}
+
+### gRPC duplicate release (FailedPrecondition)
+Unable to find image 'fullstorydev/grpcurl:latest' locally
+latest: Pulling from fullstorydev/grpcurl
+8337f9494803: Pulling fs layer
+7b07c97a0383: Pulling fs layer
+274eeaf435de: Pulling fs layer
+7b07c97a0383: Download complete
+274eeaf435de: Download complete
+7b07c97a0383: Pull complete
+274eeaf435de: Pull complete
+f4cadfe66cf5: Download complete
+8337f9494803: Download complete
+8337f9494803: Pull complete
+Digest: sha256:085e183ca334eb4e81ca81ee12cbb2b2737505d1d77f5e33dabc5d066593d998
+Status: Downloaded newer image for fullstorydev/grpcurl:latest
+ERROR:
+  Code: FailedPrecondition
+  Message: Reservation already released
+
+### insufficient capacity after 870 x 5 seats (409)
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Wed, 16 Dec 2026 20:29:02 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"error":"Insufficient capacity"}
+
+### reset
+HTTP/1.1 204 No Content
+Date: Wed, 16 Dec 2026 20:29:02 GMT
+Server: Kestrel
+
+
