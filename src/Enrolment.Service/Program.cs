@@ -1,12 +1,42 @@
+using System.Text;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var signingKey = Environment.GetEnvironmentVariable("JWT_SIGNING_KEY");
+if (string.IsNullOrWhiteSpace(signingKey) || signingKey.Length < 32)
+    throw new InvalidOperationException("JWT_SIGNING_KEY must be set and at least 32 characters long");
 
 builder.Services.AddSingleton(AssignmentConfig.Load());
 builder.Services.AddSingleton<ICapacityGateway, GrpcCapacityGateway>();
 builder.Services.AddSingleton<EnrolmentService>();
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(o =>
+    {
+        o.MapInboundClaims = false;
+        o.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey)),
+            ValidateIssuer = true,
+            ValidIssuer = "scm-4334-issuer",
+            ValidateAudience = true,
+            ValidAudience = "scm-4334-api",
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.FromSeconds(30),
+            RoleClaimType = "role",
+            NameClaimType = "sub"
+        };
+    });
+
+builder.Services.AddAuthorization(o =>
+    o.AddPolicy("AdminOnly", p => p.RequireAssertion(c => c.User.IsInRole("admin") || c.User.HasClaim("role", "admin"))));
 
 builder.Services.AddSwaggerGen(c =>
 {
@@ -34,6 +64,9 @@ app.Use(async (context, next) =>
         await context.Response.WriteAsJsonAsync(new { error = ex.Message });
     }
 });
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapControllers();

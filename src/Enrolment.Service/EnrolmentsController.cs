@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 /// <summary>Create, read, update and cancel course enrolments.</summary>
 [ApiController]
 [Route("api/enrolments")]
+[Authorize]
 [Produces("application/json")]
 public class EnrolmentsController : ControllerBase
 {
@@ -33,6 +35,7 @@ public class EnrolmentsController : ControllerBase
 
     /// <summary>Change the seat count of an active enrolment.</summary>
     [HttpPut("{id:guid}")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType<EnrolmentRecord>(StatusCodes.Status200OK)]
     [ProducesResponseType<ErrorResponse>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ErrorResponse>(StatusCodes.Status404NotFound)]
@@ -46,6 +49,7 @@ public class EnrolmentsController : ControllerBase
 
     /// <summary>Cancel an enrolment and release its seats.</summary>
     [HttpDelete("{id:guid}")]
+    [Authorize(Policy = "AdminOnly")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ErrorResponse>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<ErrorResponse>(StatusCodes.Status409Conflict)]
@@ -60,6 +64,7 @@ public class EnrolmentsController : ControllerBase
 /// <summary>Administrative operations.</summary>
 [ApiController]
 [Route("api/admin")]
+[Authorize(Policy = "AdminOnly")]
 public class AdminController : ControllerBase
 {
     private readonly EnrolmentService _service;
