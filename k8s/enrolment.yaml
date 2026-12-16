@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: enrolment, namespace: scm-4334 }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: enrolment } }
+  template:
+    metadata: { labels: { app: enrolment } }
+    spec:
+      containers:
+      - name: enrolment
+        image: scm-4334-enrolment:1.0.0
+        imagePullPolicy: IfNotPresent
+        ports: [ { containerPort: 8080 } ]
+        env:
+        - { name: CAPACITY_URL, value: "http://capacity-svc:8081" }
+        - name: JWT_SIGNING_KEY
+          valueFrom: { secretKeyRef: { name: jwt-secret, key: JWT_SIGNING_KEY } }
+        readinessProbe: { httpGet: { path: /health, port: 8080 } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: enrolment-svc, namespace: scm-4334 }
+spec:
+  selector: { app: enrolment }
+  ports: [ { port: 8080, targetPort: 8080 } ]
