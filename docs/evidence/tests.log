@@ -1,8 +1,8 @@
   Determining projects to restore...
-C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6 [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
-C:\Users\MAYAR\dev\SCM-4334\src\Enrolment.Service\Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
-C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
 C:\Users\MAYAR\dev\SCM-4334\tools\TokenGen\TokenGen.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
+C:\Users\MAYAR\dev\SCM-4334\src\Enrolment.Service\Enrolment.Service.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
+C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6 [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
+C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\MAYAR\dev\SCM-4334\SCM.slnx]
   All projects are up-to-date for restore.
 C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.WebUtilities' 2.3.10 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6527-9fp8-r4x6
 C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\Enrolment.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
@@ -11,11 +11,11 @@ C:\Users\MAYAR\dev\SCM-4334\src\Enrolment.Service\Enrolment.Service.csproj : war
   Enrolment.Service -> C:\Users\MAYAR\dev\SCM-4334\src\Enrolment.Service\bin\Debug\net10.0\Enrolment.Service.dll
   Capacity.Tests -> C:\Users\MAYAR\dev\SCM-4334\tests\Capacity.Tests\bin\Debug\net10.0\Capacity.Tests.dll
 Test run for C:\Users\MAYAR\dev\SCM-4334\tests\Capacity.Tests\bin\Debug\net10.0\Capacity.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 201 ms - Capacity.Tests.dll (net10.0)
   Enrolment.Tests -> C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\bin\Debug\net10.0\Enrolment.Tests.dll
 Test run for C:\Users\MAYAR\dev\SCM-4334\tests\Enrolment.Tests\bin\Debug\net10.0\Enrolment.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
-A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 109 ms - Capacity.Tests.dll (net10.0)
-
-Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 763 ms - Enrolment.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 1 s - Enrolment.Tests.dll (net10.0)

@@ -107,7 +107,7 @@ public class FakeGateway : ICapacityGateway
 /// <summary>Creates test tokens. The key is for tests only and is not the real signing key.</summary>
 public static class TestAuth
 {
-    public const string Key = "test-only-signing-key-for-scm-4334-assignment-tests-0123456789";
+    public static readonly string Key = Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
 
     public static string Token(string role, string mode = "valid")
     {
